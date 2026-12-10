@@ -1,0 +1,147 @@
+/* ============================================================
+   LocForge Design System — dark navy + neon glass
+   مرجع بصری: داشبورد نئونی فارسی LocForge
+   ============================================================ */
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../assets/fonts/Vazirmatn-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../assets/fonts/Vazirmatn-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../assets/fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+
+:root {
+    /* --- surfaces --- */
+    --bg-0: #05081a;
+    --bg-1: #0a102c;
+    --bg-2: #0e1536;
+    --panel: rgba(17, 25, 58, 0.92);
+    --panel-solid: #131b3e;
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-2: rgba(255, 255, 255, 0.08);
+    --line: rgba(124, 140, 255, 0.16);
+    --line-strong: rgba(124, 140, 255, 0.32);
+
+    /* --- text --- */
+    --text: #e8ecf8;
+    --text-dim: #a7b0cf;
+    --muted: #8e97b8;
+
+    /* --- neon palette --- */
+    --blue: #3d7eff;
+    --blue-deep: #2456d6;
+    --indigo: #6366f1;
+    --purple: #a855f7;
+    --cyan: #22d3ee;
+    --teal: #2dd4bf;
+    --green: #34d399;
+    --orange: #f59e0b;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --pink: #ec4899;
+
+    /* --- gradients --- */
+    --grad-primary: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+    --grad-blue: linear-gradient(135deg, #1d4ed8, #3d7eff);
+    --grad-green: linear-gradient(135deg, #059669, #34d399);
+    --grad-orange: linear-gradient(135deg, #d97706, #fbbf24);
+    --grad-purple: linear-gradient(135deg, #7c3aed, #a855f7);
+    --grad-cyan: linear-gradient(135deg, #0891b2, #22d3ee);
+    --grad-danger: linear-gradient(135deg, #dc2626, #f87171);
+
+    /* --- glass --- */
+    /* NOTE: backdrop-filter (blur) on QtWebEngine causes flicker / blank-frame
+       repaints on many Windows GPU drivers. Surfaces are near-opaque instead. */
+    --glow-blue: 0 0 0 1px rgba(61, 126, 255, 0.25), 0 8px 30px -8px rgba(37, 99, 235, 0.45);
+    --shadow-card: 0 6px 20px -10px rgba(2, 6, 23, 0.85);
+    --shadow-pop: 0 16px 44px -18px rgba(2, 6, 23, 0.92);
+
+    /* --- geometry --- */
+    --r-lg: 18px;
+    --r-md: 13px;
+    --r-sm: 9px;
+
+    --font: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    --sidebar-w: 236px;
+    --topbar-h: 62px;
+}
+
+/* ------------------------------------------------ base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font);
+    font-size: 14px;
+    color: var(--text);
+    background:
+        radial-gradient(1100px 520px at 88% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+        radial-gradient(900px 480px at -10% 108%, rgba(29, 78, 216, 0.18), transparent 55%),
+        linear-gradient(155deg, var(--bg-0) 0%, var(--bg-1) 55%, #0b1233 100%);
+    direction: rtl;
+    overflow: hidden;
+}
+
+::selection { background: rgba(61, 126, 255, 0.35); }
+
+/* thin neon scrollbars */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: rgba(124, 140, 255, 0.22);
+    border-radius: 99px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(124, 140, 255, 0.42); background-clip: content-box; }
+
+/* ------------------------------------------------ typography helpers */
+.subtitle { color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.hint { color: var(--muted); font-size: 11.5px; line-height: 1.8; display: block; margin-top: 5px; }
+.num, .ltr { direction: ltr; unicode-bidi: embed; font-family: "Vazirmatn", Consolas, monospace; }
+
+/* ------------------------------------------------ animations */
+@keyframes lf-fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes lf-pop {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+@keyframes lf-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+@keyframes lf-shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+
+.anim-in { animation: lf-fade-up 0.28s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

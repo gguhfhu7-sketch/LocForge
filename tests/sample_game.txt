@@ -1,0 +1,11 @@
+
+WELCOME TO THE GAME
+
+Press START to continue.
+Player name: {PLAYER_NAME}
+Player health: {PLAYER_HP}
+You have collected %d coins.
+
+MISSION: Find the hidden key.
+Loading...
+GAME OVER

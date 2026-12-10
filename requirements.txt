@@ -1,0 +1,14 @@
+# LocForge — runtime dependencies
+# Python 3.10+ (توسعه و تست روی 3.12)
+
+# رابط کاربری دسکتاپ و موتور وب
+PySide6>=6.6
+
+# اتصال به سرویس‌های هوش مصنوعی (SDK رسمی — بدون درخواست HTTP دستی)
+openai>=1.30
+
+# ذخیره امن کلید API در Windows Credential Manager
+keyring>=24
+
+# LF-BUG-032: ابزارهای ساخت/تست (pyinstaller و pytest) از نیازمندی‌های
+# اجرایی حذف شدند — به requirements-dev.txt منتقل شده‌اند.

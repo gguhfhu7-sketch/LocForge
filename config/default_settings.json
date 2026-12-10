@@ -1,0 +1,15 @@
+{
+  "_comment": "تنظیمات پیش‌فرض LocForge — مقادیر کاربر در data/settings.json ذخیره می‌شود",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "base_url": "",
+  "temperature": 0.3,
+  "timeout": 60,
+  "max_retries": 2,
+  "batch_size": 40,
+  "system_prompt": "",
+  "auto_save_project": true,
+  "preview_line_limit": 100,
+  "manual_encoding": "auto",
+  "recent_projects": []
+}

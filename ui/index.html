@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocForge | محیط حرفه‌ای بومی‌سازی بازی</title>
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+    <!-- ================= اسپرایت آیکون‌ها ================= -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+        <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="50%" stop-color="#3d7eff" />
+                <stop offset="100%" stop-color="#a855f7" />
+            </linearGradient>
+        </defs>
+        <symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+        </symbol>
+        <symbol id="i-translate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" />
+            <path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 8 7 4-7 4Z" />
+        </symbol>
+        <symbol id="i-batch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-9-9" /><path d="M12 3v9h9" />
+        </symbol>
+        <symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" />
+        </symbol>
+        <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="7" width="14" height="11" rx="3" /><path d="M12 7V4a1.5 1.5 0 0 1 3 0" />
+            <path d="M9 12h.01" /><path d="M15 12h.01" /><path d="M9.5 15.5h5" /><path d="M2 11v3" /><path d="M22 11v3" />
+        </symbol>
+        <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M3 12h18" />
+        </symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-logs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M7 14l4-4 3 3 5-6" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 21V12h6v9" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 5v14" /><path d="M5 12h14" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /><path d="M10 11v6" /><path d="M14 11v6" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" />
+        </symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" /><path d="M17 21v-8H7v8" /><path d="M7 3v5h8" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" /><path d="m8.5 12.5 2.5 2.5 5-5.5" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m10.3 3.9-8.5 14.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z" /><path d="M12 9v4" /><path d="M12 17h.01" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" /><path d="M12 16v-5" /><path d="M12 8h.01" />
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v5h6" />
+        </symbol>
+        <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7.5" cy="15.5" r="4.5" /><path d="m10.8 12.2 8.7-8.7" /><path d="m16 7 3 3" /><path d="m13.5 9.5 3 3" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19" /><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.39-1.61" /><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="m2 2 20 20" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 4 5.5v6c0 5 3.4 8.6 8 10.5 4.6-1.9 8-5.5 8-10.5v-6Z" /><path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6" /><path d="M10 21h4" /><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1 1.5 1 2.5h6c0-1 .3-1.9 1-2.5A6 6 0 0 0 12 3z" />
+        </symbol>
+        <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+        </symbol>
+        <symbol id="i-forward" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5" /><path d="m11 6-6 6 6 6" />
+        </symbol>
+        <symbol id="i-gamepad" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M6.5 7h11a4.5 4.5 0 0 1 4.44 5.24l-.7 4.2a2.6 2.6 0 0 1-4.47 1.35L15.4 16h-6.8l-1.37 1.79a2.6 2.6 0 0 1-4.47-1.35l-.7-4.2A4.5 4.5 0 0 1 6.5 7Zm2 2.5a.9.9 0 0 0-.9.9v.7h-.7a.9.9 0 1 0 0 1.8h.7v.7a.9.9 0 1 0 1.8 0v-.7h.7a.9.9 0 1 0 0-1.8h-.7v-.7a.9.9 0 0 0-.9-.9Zm8.1 1.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Zm2.4 2.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3Z" />
+        </symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </symbol>
+        <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 2.64-6.36" /><path d="M3 3v6h6" />
+        </symbol>
+    </svg>
+
+    <!-- ============================== صفحه شروع ============================== -->
+    <div id="startScreen">
+        <div class="start-inner">
+            <div class="start-topbar">
+                <div class="start-brand">
+                    <img src="assets/logo.png" alt="LocForge">
+                    <div>
+                        <div class="name">Loc<span>Forge</span></div>
+                        <small>محیط حرفه‌ای بومی‌سازی بازی</small>
+                    </div>
+                </div>
+                <button class="btn secondary sm" id="startSettingsButton">
+                    <svg><use href="#i-settings" /></svg> تنظیمات
+                </button>
+            </div>
+
+            <div class="start-hero">
+                <img class="hero-logo" src="assets/logo.png" alt="لوگوی LocForge">
+                <h1>به <em>LocForge</em> خوش آمدی</h1>
+                <p class="lede">
+                    محیط حرفه‌ای بومی‌سازی بازی؛ فقط با یک اسم پروژه بساز، هر تعداد فایل که خواستی اضافه کن،
+                    هر فایل را مستقل ترجمه کن و خروجی را با همان ساختار اصلی بازی بگیر.
+                </p>
+                <div class="start-cta">
+                    <button class="btn hero" id="startNewProjectButton">
+                        <svg><use href="#i-plus" /></svg> ایجاد پروژه جدید
+                    </button>
+                    <button class="btn lg secondary" id="startOpenProjectButton">
+                        <svg><use href="#i-folder" /></svg> باز کردن پروژه موجود
+                    </button>
+                </div>
+                <div id="startResumeBox" style="display:none"></div>
+                <div class="start-connection">
+                    <span class="dot" id="startDot" style="width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block"></span>
+                    <span id="startConnectionStatus">در حال اتصال به هسته برنامه...</span>
+                </div>
+            </div>
+
+            <div class="start-section" id="startRecentSection" style="display:none">
+                <div class="start-section-head">
+                    <h2>پروژه‌های اخیر</h2>
+                    <button class="chip" id="startRefreshProjects">
+                        <svg style="width:12px;height:12px;vertical-align:-2px"><use href="#i-refresh" /></svg>
+                        تازه‌سازی
+                    </button>
+                </div>
+                <div class="project-grid" id="startProjectsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== پوسته اصلی ============================== -->
+    <div class="app" id="appShell" style="display:none">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/logo.png" alt="LocForge">
+                <div class="wordmark">Loc<b>Forge</b></div>
+            </div>
+
+            <div class="nav-label">فضای کاری</div>
+            <nav class="nav">
+                <button data-page="dashboard"><span class="ico"><svg><use href="#i-dashboard" /></svg></span><span class="nav-text">داشبورد</span></button>
+                <button data-page="files"><span class="ico"><svg><use href="#i-folder" /></svg></span><span class="nav-text">فایل‌های پروژه</span></button>
+                <button data-page="editor" id="navEditor"><span class="ico"><svg><use href="#i-translate" /></svg></span><span class="nav-text">ویرایشگر ترجمه</span></button>
+                <button data-page="batch"><span class="ico"><svg><use href="#i-batch" /></svg></span><span class="nav-text">ترجمه گروهی</span></button>
+                <button data-page="exportpage"><span class="ico"><svg><use href="#i-export" /></svg></span><span class="nav-text">خروجی و بازسازی</span></button>
+            </nav>
+
+            <div class="nav-label">سرویس و پروژه</div>
+            <nav class="nav">
+                <button data-page="ai"><span class="ico"><svg><use href="#i-bot" /></svg></span><span class="nav-text">هوش مصنوعی</span></button>
+                <button data-page="projects"><span class="ico"><svg><use href="#i-briefcase" /></svg></span><span class="nav-text">مدیریت پروژه‌ها</span></button>
+            </nav>
+
+            <div class="nav-label">برنامه</div>
+            <nav class="nav">
+                <button data-page="settings"><span class="ico"><svg><use href="#i-settings" /></svg></span><span class="nav-text">تنظیمات برنامه</span></button>
+                <button data-page="logs"><span class="ico"><svg><use href="#i-logs" /></svg></span><span class="nav-text">گزارش عملیات</span></button>
+                <button id="backToStartButton"><span class="ico"><svg><use href="#i-home" /></svg></span><span class="nav-text">صفحه شروع</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="connection-card" id="connectionCard">
+                    <span class="dot"></span>
+                    <span class="conn-text" id="connectionStatus">در حال اتصال به هسته...</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="tb-right">
+                    <h1 id="currentPageTitle">داشبورد</h1>
+                    <span class="project-chip" id="topProjectChip" style="display:none">
+                        <span class="dot"></span><span id="topProjectName">—</span>
+                    </span>
+                </div>
+                <div class="tb-actions">
+                    <button class="btn sm secondary" id="soloBackButton" title="بازگشت به صفحه شروع">
+                        <svg><use href="#i-home" /></svg> بازگشت
+                    </button>
+                    <button class="btn sm success" id="topSaveButton" title="ذخیره پروژه (Ctrl+S)">
+                        <svg><use href="#i-save" /></svg> ذخیره
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <div id="error" class="alert error"></div>
+                <div id="warningStatus" class="alert warn"></div>
+                <div id="confirmationStatus" class="alert ok"></div>
+
+                <!-- ============ داشبورد ============ -->
+                <section class="page active" id="page-dashboard">
+                    <div id="dashWorkspaceEmpty" style="display:none">
+                        <div class="card">
+                            <div class="empty">
+                                <div class="empty-icon"><svg><use href="#i-folder" /></svg></div>
+                                هنوز پروژه‌ای باز نیست. برای شروع، یک پروژه جدید بساز یا یکی از پروژه‌های اخیر را باز کن.
+                                <div style="margin-top:14px; display:flex; gap:9px; justify-content:center; flex-wrap:wrap">
+                                    <button class="btn primary" id="dashNewProjectBtn"><svg><use href="#i-plus" /></svg> پروژه جدید</button>
+                                    <button class="btn secondary" id="dashGoStartBtn"><svg><use href="#i-home" /></svg> صفحه شروع</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dashWorkspaceBody" style="display:none">
+                        <div class="hero-banner">
+                            <div class="hb-text">
+                                <h2>سلام! به <em id="dashProjectName">پروژه</em> خوش آمدی</h2>
+                                <div class="subtitle">آمار واقعی از فایل‌های همین پروژه — بدون داده نمایشی.</div>
+                                <div class="hb-path"><svg style="width:13px;height:13px"><use href="#i-folder" /></svg><span id="dashProjectPath" class="num">—</span></div>
+                            </div>
+                            <div class="hb-art"><svg><use href="#i-gamepad" /></svg></div>
+                        </div>
+
+                        <div class="stat-grid">
+                            <div class="stat-card orange">
+                                <div class="sc-icon"><svg><use href="#i-file" /></svg></div>
+                                <div class="sc-body">
+                                    <div class="sc-value" id="statTotalLines">۰</div>
+                                    <div class="sc-label">خطوط کل پروژه</div>
+                                </div>
+                            </div>
+                            <div class="stat-card blue">
+                                <div class="sc-icon"><svg><use href="#i-clock" /></svg></div>
+                                <div class="sc-body">
+                                    <div class="sc-value" id="statPendingLines">۰</div>
+                                    <div class="sc-label">در انتظار ترجمه</div>
+                                </div>
+                            </div>
+                            <div class="stat-card green">
+                                <div class="sc-icon"><svg><use href="#i-check-circle" /></svg></div>
+                                <div class="sc-body">
+                                    <div class="sc-value" id="statPercent">۰٪</div>
+                                    <div class="sc-label">پیشرفت کل پروژه</div>
+                                </div>
+                            </div>
+                            <div class="stat-card purple">
+                                <div class="sc-icon"><svg><use href="#i-folder" /></svg></div>
+                                <div class="sc-body">
+                                    <div class="sc-value" id="statFilesCount">۰</div>
+                                    <div class="sc-label">فایل‌های پروژه</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="card">
+                                <div class="section-head">
+                                    <h2><span class="ico"><svg><use href="#i-zap" /></svg></span> عملیات سریع</h2>
+                                </div>
+                                <div class="quick-actions">
+                                    <button class="qa-tile blue" id="qaAddFile">
+                                        <span class="qa-icon"><svg><use href="#i-plus" /></svg></span>
+                                        افزودن فایل
+                                    </button>
+                                    <button class="qa-tile green" id="qaTranslate">
+                                        <span class="qa-icon"><svg><use href="#i-play" /></svg></span>
+                                        ادامه ترجمه
+                                    </button>
+                                    <button class="qa-tile purple" id="qaAi">
+                                        <span class="qa-icon"><svg><use href="#i-bot" /></svg></span>
+                                        هوش مصنوعی
+                                    </button>
+                                    <button class="qa-tile orange" id="qaExport">
+                                        <span class="qa-icon"><svg><use href="#i-export" /></svg></span>
+                                        گرفتن خروجی
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="section-head">
+                                    <h2><span class="ico"><svg><use href="#i-batch" /></svg></span> وضعیت ترجمه</h2>
+                                    <span class="badge" id="dashActiveFileBadge">—</span>
+                                </div>
+                                <div class="dash-progress-card">
+                                    <div class="progress-ring">
+                                        <svg width="128" height="128" viewBox="0 0 128 128">
+                                            <circle class="ring-bg" cx="64" cy="64" r="54" fill="none" stroke-width="11" />
+                                            <circle class="ring-val" id="dashRing" cx="64" cy="64" r="54" fill="none" stroke-width="11"
+                                                stroke-dasharray="339.3" stroke-dashoffset="339.3" />
+                                        </svg>
+                                        <div class="ring-label">
+                                            <b id="dashRingPercent">۰٪</b>
+                                            <span>پیشرفت</span>
+                                        </div>
+                                    </div>
+                                    <div class="dp-body">
+                                        <div class="dp-row">
+                                            <div class="subtitle" id="dashRingDetail">برای شروع، یک فایل اضافه کن.</div>
+                                        </div>
+                                        <div class="progress"><span id="dashBar"></span></div>
+                                        <div class="hint" id="dashBarText">۰ از ۰ خط ترجمه شده</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="two-col" style="margin-top:16px">
+                            <div class="card">
+                                <div class="section-head">
+                                    <h2><span class="ico"><svg><use href="#i-folder" /></svg></span> فایل‌های پروژه</h2>
+                                    <button class="chip" id="dashSeeFiles">مدیریت فایل‌ها</button>
+                                </div>
+                                <div id="dashFilesList"></div>
+                            </div>
+                            <div class="card">
+                                <div class="section-head">
+                                    <h2><span class="ico"><svg><use href="#i-logs" /></svg></span> فعالیت‌های اخیر</h2>
+                                </div>
+                                <div id="dashActivity"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ فایل‌های پروژه ============ -->
+                <section class="page" id="page-files">
+                    <div class="page-heading">
+                        <div>
+                            <h1>فایل‌های پروژه</h1>
+                            <div class="subtitle">هر فایل مستقل است؛ هر کدام را جدا ترجمه، تحلیل و خروجی بگیر.</div>
+                        </div>
+                        <div class="toolbar">
+                            <button class="btn primary" id="addFilesButton"><svg><use href="#i-plus" /></svg> افزودن فایل (چندتایی)</button>
+                        </div>
+                    </div>
+
+                    <div id="filesNoProject" style="display:none">
+                        <div class="card"><div class="empty">
+                            <div class="empty-icon"><svg><use href="#i-briefcase" /></svg></div>
+                            ابتدا یک پروژه باز کن.
+                            <div style="margin-top:12px"><button class="btn primary" id="filesNewProjectBtn">پروژه جدید</button></div>
+                        </div></div>
+                    </div>
+
+                    <div id="filesBody" style="display:none">
+                        <div class="card tight" style="margin-bottom:14px">
+                            <div class="inline-actions">
+                                <div class="search-box" style="flex:1; min-width:200px">
+                                    <span class="ico"><svg><use href="#i-search" /></svg></span>
+                                    <input type="text" id="fileSearchInput" placeholder="جست‌وجوی نام فایل...">
+                                </div>
+                                <div class="chip-bar" id="fileFilterChips">
+                                    <button class="chip active" data-filefilter="all">همه</button>
+                                    <button class="chip" data-filefilter="pending">دارای ترجمه‌نشده</button>
+                                    <button class="chip" data-filefilter="done">ترجمه کامل</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card tight" style="margin-bottom:14px">
+                            <div class="meta-grid" id="filesProjectMeta"></div>
+                        </div>
+
+                        <div id="filesList"></div>
+                    </div>
+                </section>
+
+                <!-- ============ ویرایشگر ترجمه ============ -->
+                <section class="page" id="page-editor">
+                    <div class="editor-topbar">
+                        <div style="display:flex; align-items:center; gap:11px; flex-wrap:wrap">
+                            <button class="btn sm secondary" id="editorBackButton">
+                                <svg><use href="#i-back" /></svg> فایل‌ها
+                            </button>
+                            <span class="badge blue" id="editorFileName">—</span>
+                            <span class="subtitle" id="editorFileMeta">—</span>
+                        </div>
+                        <div class="et-files" id="editorFileSwitcher"></div>
+                    </div>
+
+                    <div id="editorNoProject" style="display:none">
+                        <div class="card"><div class="empty">
+                            <div class="empty-icon"><svg><use href="#i-translate" /></svg></div>
+                            فایلی برای ویرایش باز نیست. از صفحه «فایل‌های پروژه» یک فایل را باز کن.
+                            <div style="margin-top:12px"><button class="btn primary" id="editorGoFilesBtn">رفتن به فایل‌ها</button></div>
+                        </div></div>
+                    </div>
+
+                    <div id="editorBody" style="display:none">
+                        <div class="translation-layout">
+                            <div class="segment-panel">
+                                <div class="sp-head">
+                                    <h2>فهرست خطوط</h2>
+                                    <span class="subtitle" id="segmentCount">۰ خط</span>
+                                </div>
+                                <div class="search-box">
+                                    <span class="ico"><svg><use href="#i-search" /></svg></span>
+                                    <input type="text" id="searchInput" placeholder="جست‌وجو در متن اصلی و ترجمه...">
+                                </div>
+                                <div class="chip-bar" id="filterChips" style="margin-top:9px">
+                                    <button class="chip active" data-filter="all">همه</button>
+                                    <button class="chip" data-filter="pending">در انتظار</button>
+                                    <button class="chip" data-filter="translated">ترجمه‌شده</button>
+                                    <button class="chip danger" data-filter="failed">ناموفق</button>
+                                </div>
+                                <div class="segment-list" id="segmentList">
+                                    <div class="empty">خطی برای نمایش نیست.</div>
+                                </div>
+                            </div>
+
+                            <div class="editor-workspace">
+                                <div class="editor-box">
+                                    <div class="editor-title">
+                                        <span>متن اصلی — <b id="selectedLineTitle">خطی انتخاب نشده</b></span>
+                                        <span class="ph-chips" id="placeholderChips"></span>
+                                    </div>
+                                    <div class="editor-original" id="editorOriginal">برای شروع، از فهرست بالا یک خط را انتخاب کن.</div>
+                                </div>
+
+                                <div class="editor-box">
+                                    <div class="editor-title">
+                                        <span>ترجمه فارسی</span>
+                                        <span class="status-pill" id="translationStatus">آماده</span>
+                                    </div>
+                                    <textarea id="editorTranslation" placeholder="ترجمه این خط را وارد کن..." disabled></textarea>
+                                    <div class="editor-hint">
+                                        توکن‌های <b>__LF_PH_0__</b> جای Placeholderهای بازی هستند؛ آن‌ها را حذف یا تغییر نده.
+                                        ذخیره و رفتن به خط بعد: <span class="kbd">Ctrl+Enter</span>
+                                    </div>
+                                    <div class="editor-error" id="editorError"></div>
+                                    <div class="editor-warn" id="editorWarn"></div>
+                                    <div class="editor-actions">
+                                        <button class="btn success" id="saveTranslationButton" disabled>
+                                            <svg><use href="#i-check" /></svg> ذخیره ترجمه
+                                        </button>
+                                        <button class="btn secondary" id="prevSegmentButton" disabled>خط قبلی</button>
+                                        <button class="btn secondary" id="nextSegmentButton" disabled>خط بعدی</button>
+                                        <button class="btn secondary" id="duplicateButton" disabled>اعمال ترجمه تکراری</button>
+                                        <button class="btn ghost" id="resetSegmentButton" disabled>بازنشانی</button>
+                                    </div>
+                                </div>
+
+                                <div class="card tight">
+                                    <div class="section-head">
+                                        <h2>ترجمه هوش مصنوعی — فقط این فایل</h2>
+                                        <span class="status-pill" id="aiStatusPill">آماده</span>
+                                    </div>
+                                    <div class="progress ai"><span id="aiProgressBar"></span></div>
+                                    <div class="hint" id="aiProgressText">برای ترجمه گروهی، به صفحه «ترجمه گروهی» برو؛ کلید API در بخش «هوش مصنوعی» تنظیم می‌شود.</div>
+                                    <div class="inline-actions" style="margin-top:11px">
+                                        <button class="btn success sm" id="aiStartButton"><svg><use href="#i-play" /></svg> شروع ترجمه AI این فایل</button>
+                                        <button class="btn secondary sm" id="aiCancelButton" disabled>لغو</button>
+                                    </div>
+                                    <div class="batch-log" id="batchLog" style="display:none; margin-top:10px"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ ترجمه گروهی ============ -->
+                <section class="page" id="page-batch">
+                    <div class="page-heading">
+                        <div>
+                            <h1>ترجمه گروهی با هوش مصنوعی</h1>
+                            <div class="subtitle">ترجمه گروهی فقط روی فایل انتخاب‌شده اجرا می‌شود؛ بقیه فایل‌ها دست‌نخورده می‌مانند.</div>
+                        </div>
+                        <span class="badge" id="batchKeyBadge">وضعیت کلید: —</span>
+                    </div>
+
+                    <div id="batchNoProject" style="display:none">
+                        <div class="card"><div class="empty">
+                            <div class="empty-icon"><svg><use href="#i-batch" /></svg></div>
+                            برای ترجمه گروهی، ابتدا پروژه و فایل را باز کن.
+                        </div></div>
+                    </div>
+
+                    <div id="batchBody" style="display:none">
+                        <div class="card">
+                            <div class="section-head">
+                                <h2><span class="ico"><svg><use href="#i-file" /></svg></span> فایل فعال</h2>
+                                <div class="et-files" id="batchFileSwitcher"></div>
+                            </div>
+                            <div class="ai-status-banner">
+                                <span class="as-icon"><svg><use href="#i-file" /></svg></span>
+                                <div>
+                                    <b id="batchActiveFile">—</b>
+                                    <div class="subtitle" id="batchActiveFileMeta">—</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="batch-grid">
+                            <div class="batch-stat blue">
+                                <div class="bs-value" id="batchTotal">۰</div>
+                                <div class="bs-label">خطوط هدف</div>
+                            </div>
+                            <div class="batch-stat green">
+                                <div class="bs-value" id="batchDone">۰</div>
+                                <div class="bs-label">ترجمه موفق</div>
+                            </div>
+                            <div class="batch-stat red">
+                                <div class="bs-value" id="batchFailed">۰</div>
+                                <div class="bs-label">خطاها</div>
+                            </div>
+                            <div class="batch-stat">
+                                <div class="bs-value" id="batchPercent">۰٪</div>
+                                <div class="bs-label">پیشرفت</div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-head">
+                                <h2><span class="ico"><svg><use href="#i-zap" /></svg></span> اجرای عملیات</h2>
+                                <span class="status-pill" id="batchStatePill">آماده</span>
+                            </div>
+                            <div class="progress ai" style="margin-bottom:9px"><span id="batchProgressBar"></span></div>
+                            <div class="hint" id="batchProgressText">عملیاتی در حال اجرا نیست.</div>
+                            <div class="inline-actions" style="margin-top:13px">
+                                <button class="btn success" id="batchStartButton"><svg><use href="#i-play" /></svg> شروع ترجمه گروهی</button>
+                                <button class="btn secondary" id="batchCancelButton" disabled>لغو عملیات</button>
+                                <button class="btn" id="batchRetryButton" disabled><svg><use href="#i-rotate" /></svg> تلاش مجدد خطوط ناموفق</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="section-head">
+                                <h2><span class="ico"><svg><use href="#i-logs" /></svg></span> گزارش بچ‌ها</h2>
+                                <span class="subtitle" id="batchBatchesInfo">—</span>
+                            </div>
+                            <div class="batch-log" id="batchReportLog">هنوز عملیاتی اجرا نشده است.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ خروجی و بازسازی ============ -->
+                <section class="page" id="page-exportpage">
+                    <div class="page-heading">
+                        <div>
+                            <h1>بازسازی و خروجی</h1>
+                            <div class="subtitle">خروجی هر فایل جداگانه ساخته می‌شود؛ ساختار، کدگذاری و Newline فایل اصلی حفظ می‌شود.</div>
+                        </div>
+                    </div>
+
+                    <div id="exportNoProject" style="display:none">
+                        <div class="card"><div class="empty">
+                            <div class="empty-icon"><svg><use href="#i-export" /></svg></div>
+                            برای گرفتن خروجی، ابتدا پروژه و فایل را باز کن.
+                        </div></div>
+                    </div>
+
+                    <div id="exportBody" style="display:none">
+                        <div class="card">
+                            <div class="section-head">
+                                <h2><span class="ico"><svg><use href="#i-file" /></svg></span> فایل موردنظر</h2>
+                                <div class="et-files" id="exportFileSwitcher"></div>
+                            </div>
+                            <div class="ai-status-banner">
+                                <span class="as-icon"><svg><use href="#i-file" /></svg></span>
+                                <div>
+                                    <b id="exportActiveFile">—</b>
+                                    <div class="subtitle" id="exportActiveFileMeta">—</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="two-col">
+                            <div class="card">
+                                <div class="section-head">
+                                    <h2><span class="ico"><svg><use href="#i-shield" /></svg></span> بررسی آمادگی</h2>
+                                </div>
+                                <div id="exportChecks">
+                                    <div class="export-check warn">
+                                        <span class="ec-icon"><svg><use href="#i-info" /></svg></span>
+                                        <span class="ec-text">ابتدا فایل را انتخاب کن.</span>
+                                    </div>
+                                </div>
+                                <div class="inline-actions" style="margin-top:14px">
+                                    <button class="btn" id="exportPreviewButton"><svg><use href="#i-shield" /></svg> اعتبارسنجی و پیش‌نمایش</button>
+                                    <button class="btn success" id="exportProjectButton" disabled><svg><use href="#i-export" /></svg> ذخیره در پوشه پروژه</button>
+                                    <button class="btn" id="exportSaveAsButton" disabled><svg><use href="#i-save" /></svg> ذخیره در مسیر دلخواه...</button>
+                                </div>
+                                <div id="exportResult" style="display:none; margin-top:13px"></div>
+                            </div>
+
+                            <div class="card">
+                                <div class="section-head">
+                                    <h2>پیش‌نمایش خروجی</h2>
+                                    <span class="subtitle" id="exportPreviewMeta">—</span>
+                                </div>
+                                <pre class="export-preview" id="exportPreview">پس از اعتبارسنجی، پیش‌نمایش خروجی اینجا نمایش داده می‌شود.</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ هوش مصنوعی ============ -->
+                <section class="page" id="page-ai">
+                    <div class="page-heading">
+                        <div>
+                            <h1>سرویس‌های هوش مصنوعی</h1>
+                            <div class="subtitle">اتصال به OpenAI و سرویس‌های سازگار برای ترجمه گروهی</div>
+                        </div>
+                        <span class="badge gray" id="keyringStatus">بررسی...</span>
+                    </div>
+
+                    <div class="card" style="margin-bottom:15px">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-key" /></svg></span> ارائه‌دهنده و کلید API</h2>
+                            <span class="badge gray" id="apiKeyState">بررسی...</span>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label>ارائه‌دهنده</label>
+                                <div class="provider-static">OpenAI</div>
+                            </div>
+                            <div class="field">
+                                <label>کلید API</label>
+                                <div class="key-input-wrap">
+                                    <input type="text" id="apiKeyInput" placeholder="sk-..." autocomplete="off" spellcheck="false" dir="ltr">
+                                    <button type="button" class="icon-btn" id="toggleKeyVisibility" title="نمایش / پنهان کردن کلید">
+                                        <svg><use href="#i-eye-off" id="toggleKeyIcon" /></svg>
+                                    </button>
+                                </div>
+                                <span class="hint">کلید با keyring در Windows Credential Manager ذخیره می‌شود؛ هرگز در فایل یا گزارش نوشته نمی‌شود.</span>
+                            </div>
+                        </div>
+                        <div class="inline-actions">
+                            <button class="btn success sm" id="saveApiKeyButton"><svg><use href="#i-save" /></svg> ذخیره کلید</button>
+                            <button class="btn secondary sm" id="deleteApiKeyButton"><svg><use href="#i-trash" /></svg> حذف کلید</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:15px">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-bot" /></svg></span> پیکربندی مدل و درخواست‌ها</h2>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>نام مدل</label>
+                                <input type="text" id="aiModelInput" placeholder="gpt-4o-mini">
+                            </div>
+                            <div class="field">
+                                <label>Base URL (اختیاری)</label>
+                                <input type="text" id="aiBaseUrlInput" placeholder="https://openrouter.ai/api/v1">
+                                <span class="hint">برای OpenAI رسمی خالی بگذار. اگر کلید تو مال سرویس دیگری است (OpenRouter، AvalAI، LM Studio و…) حتماً Base URL همان سرویس را وارد کن — مثلاً http://localhost:1234/v1 برای LM Studio؛ وگرنه با هر کلید درستی خطای 401 می‌گیری.</span>
+                            </div>
+                            <div class="field">
+                                <label>اندازه هر بچ</label>
+                                <input type="number" id="aiBatchSize" min="1" max="500" value="40">
+                                <span class="hint">تعداد خط ارسالی در هر درخواست (پیش‌فرض ۴۰)</span>
+                            </div>
+                            <div class="field">
+                                <label>تلاش مجدد در خطا</label>
+                                <input type="number" id="aiMaxRetries" min="0" max="8" value="2">
+                            </div>
+                            <div class="field">
+                                <label>Temperature</label>
+                                <input type="number" id="aiTemperature" min="0" max="2" step="0.1" value="0.3">
+                            </div>
+                            <div class="field">
+                                <label>Timeout هر درخواست (ثانیه)</label>
+                                <input type="number" id="aiTimeout" min="5" max="600" value="60">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>دستور ترجمه (System Prompt)</label>
+                            <textarea id="aiSystemPrompt" placeholder="خالی بگذار تا دستور پیش‌فرض حرفه‌ای LocForge استفاده شود..."></textarea>
+                            <span class="hint" id="promptHint" style="display:none">در حال استفاده از دستور پیش‌فرض LocForge هستی؛ می‌توانی متن دلخواهت را بنویسی و ذخیره کنی.</span>
+                        </div>
+                        <div class="inline-actions">
+                            <button class="btn success" id="saveAiSettingsButton"><svg><use href="#i-save" /></svg> ذخیره تنظیمات</button>
+                            <button class="btn" id="testConnectionButton"><svg><use href="#i-zap" /></svg> تست اتصال</button>
+                            <button class="btn" id="refreshModelsButton"><svg><use href="#i-refresh" /></svg> دریافت فهرست مدل‌ها</button>
+                        </div>
+                        <div class="subtitle" id="connectionTestResult" style="display:none; margin-top:11px"></div>
+                        <div class="chip-bar" id="modelList" style="margin-top:11px"></div>
+                    </div>
+                </section>
+
+                <!-- ============ مدیریت پروژه‌ها ============ -->
+                <section class="page" id="page-projects">
+                    <div class="page-heading">
+                        <div>
+                            <h1>مدیریت پروژه‌ها</h1>
+                            <div class="subtitle">ساخت، باز کردن، تغییر نام، ذخیره و حذف پروژه‌ها</div>
+                        </div>
+                        <div class="toolbar">
+                            <button class="btn primary" id="newProjectButton"><svg><use href="#i-plus" /></svg> پروژه جدید</button>
+                            <button class="btn" id="openProjectButton"><svg><use href="#i-folder" /></svg> باز کردن پروژه</button>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:15px">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-briefcase" /></svg></span> پروژه فعلی</h2>
+                            <span class="badge gray" id="currentProjectBadge">بدون پروژه</span>
+                        </div>
+                        <div id="currentProjectBody">
+                            <div class="subtitle">پروژه‌ای باز نیست؛ از دکمه‌های بالا پروژه‌ای بساز یا باز کن.</div>
+                        </div>
+                        <div class="inline-actions" id="currentProjectActions" style="margin-top:13px">
+                            <button class="btn success sm" id="quickSaveProjectButton"><svg><use href="#i-save" /></svg> ذخیره</button>
+                            <button class="btn sm" id="saveAsProjectButton"><svg><use href="#i-copy" /></svg> ذخیره با نام جدید...</button>
+                            <button class="btn sm" id="renameProjectButton"><svg><use href="#i-edit" /></svg> تغییر نام...</button>
+                            <button class="btn danger sm" id="deleteCurrentProjectButton"><svg><use href="#i-trash" /></svg> حذف پروژه فعلی</button>
+                            <button class="btn secondary sm" id="closeProjectButton">بستن و بازگشت به شروع</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-clock" /></svg></span> همه پروژه‌ها</h2>
+                            <button class="chip" id="refreshProjectsButton"><svg><use href="#i-refresh" /></svg> تازه‌سازی</button>
+                        </div>
+                        <div id="projectsList"><div class="loading-block"><div class="spinner"></div>در حال بارگذاری...</div></div>
+                    </div>
+                </section>
+
+                <!-- ============ تنظیمات برنامه ============ -->
+                <section class="page" id="page-settings">
+                    <div class="page-heading">
+                        <div>
+                            <h1>تنظیمات برنامه</h1>
+                            <div class="subtitle">مسیر ذخیره پروژه‌ها، رفتار برنامه و ظاهر</div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:15px">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-folder" /></svg></span> ذخیره‌سازی پروژه‌ها</h2>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <h3>مسیر پیش‌فرض پروژه‌های جدید</h3>
+                                <div class="subtitle">پروژه‌های جدید در این پوشه ساخته می‌شوند (هر پروژه یک زیرپوشه مستقل).</div>
+                            </div>
+                            <div class="inline-actions">
+                                <span class="subtitle num" id="projectsRootPath" style="max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">—</span>
+                                <button class="btn sm" id="browseProjectsRootButton"><svg><use href="#i-folder" /></svg> تغییر مسیر...</button>
+                            </div>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <h3>ذخیره خودکار</h3>
+                                <div class="subtitle">پروژه هنگام بستن برنامه و پایان ترجمه گروهی خودکار ذخیره می‌شود.</div>
+                            </div>
+                            <input type="checkbox" id="autoSaveProject" checked>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <h3>ادامه از آخرین وضعیت</h3>
+                                <div class="subtitle">فایل پروژه‌ها و فایل فعال، بعد از بستن برنامه به خاطر سپرده شود.</div>
+                            </div>
+                            <input type="checkbox" id="continueLastProject" checked>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom:15px">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-file" /></svg></span> ترجمه و پیش‌نمایش</h2>
+                        </div>
+                        <div class="setting-row">
+                            <div>
+                                <h3>سقف خطوط پیش‌نمایش فایل</h3>
+                                <div class="subtitle">چند خط اول فایل در پیش‌نمایش نمایش داده شود (تحلیل همیشه روی کل فایل است).</div>
+                            </div>
+                            <input type="number" id="previewLimitInput" min="10" max="2000" value="100" style="width:110px">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="section-head">
+                            <h2><span class="ico"><svg><use href="#i-settings" /></svg></span> محیط برنامه</h2>
+                        </div>
+                        <div class="setting-row"><span>زبان رابط کاربری</span><span class="status-pill">فارسی (RTL)</span></div>
+                        <div class="setting-row"><span>فونت</span><span class="status-pill">Vazirmatn</span></div>
+                        <div class="setting-row"><span>تم</span><span class="status-pill">سرمه‌ای نئونی</span></div>
+                        <div class="setting-row"><span>قالب فایل ورودی</span><span class="status-pill">TXT</span></div>
+                        <div class="setting-row"><span>حفظ ساختار فایل</span><span class="status-pill">فعال — کدگذاری، Newline و خطوط خالی</span></div>
+                        <div class="setting-row"><span>محل داده‌های برنامه</span><span class="subtitle num" id="dataDirPath">—</span></div>
+                        <div class="inline-actions" style="margin-top:13px">
+                            <button class="btn success" id="saveSettingsButton"><svg><use href="#i-save" /></svg> ذخیره تنظیمات</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ گزارش عملیات ============ -->
+                <section class="page" id="page-logs">
+                    <div class="page-heading">
+                        <div>
+                            <h1>گزارش عملیات</h1>
+                            <div class="subtitle">رویدادهای برنامه به‌صورت زنده؛ فایل کامل لاگ در پوشه data/logs</div>
+                        </div>
+                        <div class="toolbar">
+                            <div class="chip-bar" id="logFilterChips">
+                                <button class="chip active" data-logfilter="all">همه</button>
+                                <button class="chip" data-logfilter="INFO">موفق</button>
+                                <button class="chip" data-logfilter="WARNING">هشدار</button>
+                                <button class="chip danger" data-logfilter="ERROR">خطا</button>
+                            </div>
+                            <button class="btn sm" id="refreshLogsButton"><svg><use href="#i-refresh" /></svg> تازه‌سازی</button>
+                            <button class="btn sm secondary" id="clearLogsButton"><svg><use href="#i-trash" /></svg> پاک کردن</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="section-head">
+                            <h2>رویدادهای اخیر</h2>
+                            <span class="subtitle num" id="logFilePath">—</span>
+                        </div>
+                        <div class="log-view" id="logView">
+                            <div class="loading-block"><div class="spinner"></div>در حال بارگذاری...</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- ============================== مودال پروژه جدید ============================== -->
+    <div class="modal-backdrop" id="modalNewProject">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="m-ico blue"><svg><use href="#i-plus" /></svg></div>
+                <div>
+                    <h3>ساخت پروژه جدید</h3>
+                    <div class="subtitle">فقط یک نام لازم است؛ بقیه‌اش با خودِ برنامه.</div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <label>نام پروژه <span class="req">*</span></label>
+                    <input type="text" id="newProjectNameInput" placeholder="مثلاً: My Game Localization">
+                    <span class="hint" id="newProjectPathHint">پوشه پروژه داخل مسیر پیش‌فرض ساخته می‌شود.</span>
+                </div>
+                <div class="editor-error" id="newProjectError" style="display:none"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn primary" id="createProjectButton"><svg><use href="#i-check" /></svg> ایجاد پروژه</button>
+                <button class="btn secondary" data-close-modal="modalNewProject">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== مودال تأیید ============================== -->
+    <div class="modal-backdrop" id="modalConfirm">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="m-ico red" id="confirmIcon"><svg><use href="#i-alert" /></svg></div>
+                <div>
+                    <h3 id="confirmTitle">تأیید</h3>
+                    <div class="subtitle" id="confirmSubtitle">این عملیات بازگشت‌پذیر نیست.</div>
+                </div>
+            </div>
+            <div class="modal-text" id="confirmText"></div>
+            <div class="modal-actions">
+                <button class="btn danger" id="confirmYesButton">بله، انجام بده</button>
+                <button class="btn secondary" id="confirmNoButton" data-close-modal="modalConfirm">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== مودال ورودی متنی ============================== -->
+    <div class="modal-backdrop" id="modalPrompt">
+        <div class="modal">
+            <div class="modal-head">
+                <div class="m-ico purple" id="promptIcon"><svg><use href="#i-edit" /></svg></div>
+                <div>
+                    <h3 id="promptTitle">ورودی</h3>
+                    <div class="subtitle" id="promptSubtitle"></div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <input type="text" id="promptInput" placeholder="...">
+                </div>
+                <div class="editor-error" id="promptError" style="display:none"></div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn primary" id="promptOkButton">تأیید</button>
+                <button class="btn secondary" data-close-modal="modalPrompt">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================== منتظر ایجاد پروژه ============================== -->
+    <div class="modal-backdrop" id="modalCreating">
+        <div class="modal" style="text-align:center; width:min(380px,100%)">
+            <div class="spinner" style="margin-bottom:16px"></div>
+            <h3 style="margin-bottom:8px">در حال ساخت پروژه...</h3>
+            <div class="subtitle">پوشه پروژه ساخته می‌شود و فضای کاری آماده می‌شود.</div>
+        </div>
+    </div>
+
+    <div id="toastZone"></div>
+
+    <script src="js/core.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/batch.js"></script>
+    <script src="js/exportpage.js"></script>
+    <script src="js/workspace.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/logs.js"></script>
+    <script src="js/start.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

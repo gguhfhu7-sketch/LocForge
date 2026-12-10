@@ -1,0 +1,8 @@
+# LocForge — development / build dependencies (NOT needed at runtime)
+# نصب:  pip install -r requirements-dev.txt
+
+# ساخت نسخه اجرایی ویندوز
+pyinstaller>=6.0
+
+# تست‌ها
+pytest>=8.0
